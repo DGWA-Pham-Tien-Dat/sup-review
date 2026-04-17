@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <p>Openning review...</p>
+
+  <script>
+    const placeId = "ChIJI2EfpVwXQjERaN2zpw8-pJg";
+
+    // thử mở app
+    window.location.href = `googlemaps://?q=place_id:${placeId}`;
+
+    // fallback
+    setTimeout(() => {
+      window.location.href = `https://search.google.com/local/writereview?placeid=${placeId}`;
+    }, 1500);
+  </script>
+</body>
+</html>

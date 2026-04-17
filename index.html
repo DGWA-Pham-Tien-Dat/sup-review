@@ -1,17 +1,46 @@
-<script>
-  const placeId = "ChIJI2EfpVwXQjERaN2zpw8-pJg";
-  
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  const isAndroid = /Android/.test(navigator.userAgent);
-  
-  if (isIOS) {
-    window.location.href = `comgooglemaps://?q=place_id:${placeId}`;
-  } else if (isAndroid) {
-    window.location.href = `intent://maps.google.com/?q=place_id:${placeId}#Intent;scheme=https;package=com.google.android.apps.maps;end`;
-  }
-  
-  // fallback
-  setTimeout(() => {
-    window.location.href = `https://search.google.com/local/writereview?placeid=${placeId}`;
-  }, 1500);
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <p>Opening review page...</p>
+  <script>
+    const placeId = "ChIJI2EfpVwXQjERaN2zpw8-pJg";
+    const placeName = "SUP Station Da Nang";
+    const reviewUrl = `https://search.google.com/local/writereview?placeid=${placeId}`;
+
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    const isAndroid = /Android/.test(navigator.userAgent);
+
+    if (!isIOS && !isAndroid) {
+      window.location.href = reviewUrl;
+    } else {
+      let appOpened = false;
+
+      window.addEventListener("pagehide", () => { appOpened = true; });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) appOpened = true;
+      });
+
+      if (isIOS) {
+        window.location.href = `comgooglemaps://?q=${encodeURIComponent(placeName)}`;
+      } else {
+        window.location.href =
+          `intent://maps.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName)}&query_place_id=${placeId}` +
+          `#Intent;scheme=https;package=com.google.android.apps.maps;` +
+          `S.browser_fallback_url=${encodeURIComponent(reviewUrl)};end`;
+      }
+
+      // Fallback: app not installed -> redirect to web review
+      setTimeout(() => {
+        if (!appOpened) {
+          window.location.href = reviewUrl;
+        }
+      }, 2000);
+    }
   </script>
+</body>
+</html>

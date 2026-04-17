@@ -1,22 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Redirecting...</title>
-</head>
-<body>
-  <p>Openning review...</p>
-
-  <script>
-    const placeId = "ChIJI2EfpVwXQjERaN2zpw8-pJg";
-
-    // thử mở app
-    window.location.href = `googlemaps://?q=place_id:${placeId}`;
-
-    // fallback
-    setTimeout(() => {
-      window.location.href = `https://search.google.com/local/writereview?placeid=${placeId}`;
-    }, 1500);
+<script>
+  const placeId = "ChIJI2EfpVwXQjERaN2zpw8-pJg";
+  
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const isAndroid = /Android/.test(navigator.userAgent);
+  
+  if (isIOS) {
+    window.location.href = `comgooglemaps://?q=place_id:${placeId}`;
+  } else if (isAndroid) {
+    window.location.href = `intent://maps.google.com/?q=place_id:${placeId}#Intent;scheme=https;package=com.google.android.apps.maps;end`;
+  }
+  
+  // fallback
+  setTimeout(() => {
+    window.location.href = `https://search.google.com/local/writereview?placeid=${placeId}`;
+  }, 1500);
   </script>
-</body>
-</html>
